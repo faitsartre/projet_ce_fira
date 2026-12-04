@@ -1,0 +1,6 @@
+{
+  "name": "L'histoire de la langue française — Poster interactif",
+  "description": "Affiche interactive éditoriale et culturelle retraçant l'histoire du français et des langues régionales de France.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

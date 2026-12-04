@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/eb-garamond-italic-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/eb-garamond-normal-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/assets/fonts/eb-garamond-normal-latin.woff2') format('woff2');
+}
+
+:root {
+  --poster-teal: #14584B;
+  --poster-teal-dark: #0E3A32;
+  --poster-teal-deep: #0A2923;
+  --poster-teal-land: #1D6E5E;
+  --poster-cream: #EDE8CB;
+  --poster-crimson: #9B2318;
+  --poster-gold: #E7C26A;
+}
+
+html {
+  background-color: var(--poster-teal-deep);
+  color: var(--poster-cream);
+  font-family: 'EB Garamond', Georgia, serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--poster-teal-deep);
+  background-image: radial-gradient(rgba(237, 232, 203, 0.045) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+
+.bl {
+  font-family: 'UnifrakturCook', 'Old English Text MT', serif;
+  font-weight: 700;
+}
+
+.poster-surface {
+  background-color: var(--poster-teal);
+  background-image: radial-gradient(rgba(237, 232, 203, 0.09) 1.6px, transparent 1.6px);
+  background-size: 24px 24px;
+  font-family: 'EB Garamond', Georgia, serif;
+  color: var(--poster-cream);
+}
+
+.poster-bar {
+  background: var(--poster-crimson);
+  color: var(--poster-cream);
+  padding: 3px 16px;
+  font-family: 'UnifrakturCook', 'Old English Text MT', serif;
+  font-weight: 700;
+  font-size: 29px;
+  line-height: 1.25;
+}
+
+.poster-stk {
+  position: absolute;
+  pointer-events: none;
+  filter:
+    drop-shadow(3px 0 0 #EDE8CB)
+    drop-shadow(-3px 0 0 #EDE8CB)
+    drop-shadow(0 3px 0 #EDE8CB)
+    drop-shadow(0 -3px 0 #EDE8CB)
+    drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+}
+
+@layer components {
+  .poster-bubble {
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+    transition:
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 180ms ease,
+      background-color 180ms ease;
+  }
+}
+
+.poster-bubble:hover {
+  transform: translateY(-2px) scale(1.012);
+  border-color: var(--poster-gold);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.36);
+}
+
+.poster-bubble:active {
+  transform: translateY(0) scale(0.992);
+}
+
+.poster-bubble:focus-visible {
+  outline: 2px solid var(--poster-gold);
+  outline-offset: 3px;
+}
+
+.poster-bubble-visited::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background-color: var(--poster-gold);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.poster-bubble .bubble-cue {
+  opacity: 0;
+  transform: translate(-2px, 2px);
+  transition: opacity 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.poster-bubble:hover .bubble-cue,
+.poster-bubble:focus-visible .bubble-cue {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+@media (hover: none) {
+  .poster-bubble .bubble-cue {
+    opacity: 0.72;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-bubble,
+  .poster-bubble .bubble-cue,
+  .popout-backdrop,
+  .popout-card,
+  .welcome-card,
+  .welcome-cue-arrow {
+    transition: none;
+    animation: none !important;
+  }
+  .poster-bubble:hover {
+    transform: none;
+  }
+}
+
+@keyframes popoutBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popoutCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes welcomeCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gentleNudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+.popout-backdrop {
+  animation: popoutBackdropIn 160ms ease-out forwards;
+}
+
+.popout-card {
+  animation: popoutCardIn 210ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.welcome-card {
+  animation: welcomeCardIn 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.welcome-cue-arrow {
+  animation: gentleNudge 2.1s ease-in-out infinite;
+}
+
