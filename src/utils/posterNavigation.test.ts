@@ -70,3 +70,25 @@ test('computePosterScale scales original 1100px poster down for tablet and mobil
   assert.ok(Math.abs(computePosterScale(374) - 0.34) < 1e-6);
   assert.equal(computePosterScale(0), 1);
 });
+
+test('every poster bubble includes a French-language news article with valid HTTPS link and article thumbnail image', () => {
+  for (const bubble of POSTER_BUBBLES) {
+    assert.ok(bubble.news, `Missing news object for ${bubble.id}`);
+    assert.ok(bubble.news.headline.trim().length > 10, `Headline too short for ${bubble.id}`);
+    assert.ok(bubble.news.outlet.trim().length > 2, `Missing outlet for ${bubble.id}`);
+    assert.ok(bubble.news.date.trim().length > 2, `Missing date/kicker for ${bubble.id}`);
+    assert.ok(bubble.news.summary.trim().length > 20, `Summary too short for ${bubble.id}`);
+    assert.ok(
+      bubble.news.url.startsWith('https://') &&
+        !bubble.news.url.includes('vertexaisearch.cloud.google.com'),
+      `Invalid or un-resolved article URL for ${bubble.id}: ${bubble.news.url}`
+    );
+    assert.ok(
+      bubble.news.thumbnailUrl.startsWith('https://') &&
+        !bubble.news.thumbnailUrl.includes('blank.jpg'),
+      `Invalid remote article thumbnail URL for ${bubble.id}: ${bubble.news.thumbnailUrl}`
+    );
+    assert.ok(bubble.news.thumbnailAlt.trim().length > 8, `Missing alt text for ${bubble.id}`);
+  }
+});
+

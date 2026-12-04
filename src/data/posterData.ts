@@ -6,6 +6,16 @@ export type BubbleSection =
   | 'resister'
   | 'bilan';
 
+export interface PosterNewsArticle {
+  headline: string;
+  outlet: string;
+  date: string;
+  summary: string;
+  url: string;
+  thumbnailUrl: string;
+  thumbnailAlt: string;
+}
+
 export interface PosterBubble {
   id: string;
   section: BubbleSection;
@@ -19,7 +29,9 @@ export interface PosterBubble {
   highlightText: string;
   sourceNote?: string;
   mapNumber?: number;
+  news: PosterNewsArticle;
 }
+
 
 export const POSTER_BUBBLES: PosterBubble[] = [
   {
@@ -38,7 +50,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Le saviez-vous ?',
     highlightText:
       "Plus de 60 % des francophones quotidiens vivent aujourd'hui sur le continent africain, faisant de la francophonie un espace linguistique pluriel en constante évolution.",
-    sourceNote: 'OIF — La langue française dans le monde (chiffre du cours à actualiser)'
+    sourceNote: 'OIF — La langue française dans le monde (chiffre du cours à actualiser)',
+    news: {
+      headline: '« La langue française dans le monde » : la Francophonie actualise ses chiffres mondiaux',
+      outlet: 'OIF · Observatoire',
+      date: 'Rapport 2026',
+      summary:
+        "L'Observatoire de la langue française publie de nouvelles estimations confirmant la vitalité démographique du français, particulièrement sur le continent africain.",
+      url: 'https://www.francophonie.org/lancement-du-rapport-la-langue-francaise-dans-le-monde-2026-8426',
+      thumbnailUrl: 'https://www.francophonie.org/sites/default/files/2026-03/Sans%20titre%2013.jpg',
+      thumbnailAlt: 'Visuel officiel du rapport de l’Organisation internationale de la Francophonie sur la langue française dans le monde'
+    }
   },
   {
     id: 'gaule-romaine',
@@ -56,7 +78,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Empreintes gauloises & toponymes',
     highlightText:
       'Toponymes et lexique : Paris, Reims, Poitiers, Amiens, Angers ; chêne, charrue, chemin, balai (gaulois balano-), roue (roto-) et le système « quatre-vingts ».',
-    sourceNote: 'Akhvlediani, T. (2024) · Le Dû, J., The Celtic Element in Gallo-Romance Dialect Areas'
+    sourceNote: 'Akhvlediani, T. (2024) · Le Dû, J., The Celtic Element in Gallo-Romance Dialect Areas',
+    news: {
+      headline: 'Les irréductibles mots gaulois toujours vivants dans la langue française',
+      outlet: 'La Cliothèque',
+      date: '4 novembre 2022',
+      summary:
+        "Chêne, charrue, alouette ou tonneau : retour sur l'héritage celtique enfoui dans notre vocabulaire quotidien et les noms de nos campagnes.",
+      url: 'https://clio-cr.clionautes.org/les-irreductibles-mots-gaulois-dans-la-langue-francaise.html',
+      thumbnailUrl: 'https://clio-cr.clionautes.org/wp-content/uploads/cliotheque/2022/11/les-irreductibles-mots-gaulois-dans-la-langue-francaise.jpg',
+      thumbnailAlt: 'Couverture et illustration de l’article sur les irréductibles mots gaulois dans la langue française'
+    }
   },
   {
     id: 'etape-52av',
@@ -74,7 +106,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Du latin classique au latin populaire',
     highlightText:
       'Là où le latin classique disait « equus » (cheval) ou « edere » (manger), le latin populaire en Gaule préférait « caballus » (→ cheval) et « manducare » (→ manger), ainsi que ciel, terre, soleil, frère, sœur.',
-    sourceNote: 'Akhvlediani, T. (2024), Chronological variability of the French language'
+    sourceNote: 'Akhvlediani, T. (2024), Chronological variability of the French language',
+    news: {
+      headline: 'Origine et évolution de la langue française depuis les Gaulois et le latin parlé',
+      outlet: 'La France Pittoresque',
+      date: '27 octobre 2011',
+      summary:
+        "Comment le latin quotidien des soldats et des marchands romains a supplanté le gaulois pour donner naissance au gallo-roman.",
+      url: 'https://www.france-pittoresque.com/spip.php?article5097',
+      thumbnailUrl: 'https://www.france-pittoresque.com/IMG/jpg/Langue-Francaise.jpg',
+      thumbnailAlt: 'Illustration éditoriale de La France Pittoresque consacrée aux origines gallo-romaines du français'
+    }
   },
   {
     id: 'etape-3e-8e',
@@ -92,7 +134,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Mots hérités du francique (superstrat)',
     highlightText:
       'Guerre, garde, heaume, bleu, blanc, jardin, danser, choisir, orgueil, honte — sans oublier la consonne « h » aspirée.',
-    sourceNote: 'Akhvlediani, T. (2024), Chronological variability of the French language'
+    sourceNote: 'Akhvlediani, T. (2024), Chronological variability of the French language',
+    news: {
+      headline: 'La langue française, toute une histoire : du latin populaire aux apports francs',
+      outlet: 'Institut de France',
+      date: 'Chronique audio',
+      summary:
+        "Les linguistes de l'Institut retracent comment le latin parlé en Gaule s'est hybridé au contact des parlers germaniques avant le IXe siècle.",
+      url: 'https://podcasts.institutdefrance.fr/emissions/partager-le-savoir-le-francais-en-partage/la-langue-francaise-toute-une-histoire',
+      thumbnailUrl: 'https://api.podcasts.institutdefrance.fr/sites/default/files/styles/metatag/public/images/2026-07/dictionnaire.png?h=3fa9d8f0&itok=vD9p83OI',
+      thumbnailAlt: 'Vignette de l’émission de l’Institut de France consacrée à l’histoire de la langue française'
+    }
   },
   {
     id: 'etape-842',
@@ -110,7 +162,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Extrait authentique (842) & jalon de 882',
     highlightText:
       '« Pro Deo amur et pro christian poblo et nostro commun salvament... » (842), suivi dès 882 de la Séquence ou Cantilène de sainte Eulalie.',
-    sourceNote: 'Akhvlediani, T. (2024), Chronological variability of the French language'
+    sourceNote: 'Akhvlediani, T. (2024), Chronological variability of the French language',
+    news: {
+      headline: 'Les Serments de Strasbourg : en 842, la ville accueillait la naissance du français',
+      outlet: 'Pokaa · Strasbourg',
+      date: '4 avril 2019',
+      summary:
+        'Récit local de la rencontre historique où Louis le Germanique prêta serment en langue romane devant les troupes de son frère.',
+      url: 'https://pokaa.fr/2019/04/04/les-serments-de-strasbourg-en-842-la-ville-accueillait-la-naissance-de-la-langue-francaise/',
+      thumbnailUrl: 'https://pokaa.fr/wp-content/uploads/2019/03/serment-de-strasbourg.jpg',
+      thumbnailAlt: 'Illustration historique des Serments de Strasbourg publiée dans l’article de Pokaa'
+    }
   },
   {
     id: 'etape-9e-13e',
@@ -128,7 +190,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Langue d’oïl, langue d’oc & essor du francien',
     highlightText:
       'Dante classait ces parlers selon leur façon de dire « oui » (« oïl » au Nord, « òc » au Sud). Aux XIVe–XVe siècles, le francien parisien devient le creuset de la langue écrite commune.',
-    sourceNote: 'Akhvlediani, T. (2024) · Viaut, A. (2020)'
+    sourceNote: 'Akhvlediani, T. (2024) · Viaut, A. (2020)',
+    news: {
+      headline: 'Parler comme jamais : plongée dans le français médiéval et ses dialectes',
+      outlet: 'Dictionnaires Le Robert',
+      date: 'Chronique linguistique',
+      summary:
+        "De l'ancien français des trouvères au moyen français de la fin du Moyen Âge, comment la grammaire et l'orthographe se sont transformées.",
+      url: 'https://dictionnaire.lerobert.com/dis-moi-robert/robert-et-vous/podcasts/parler-comme-jamais-episode-5-le-francais-medieval.html',
+      thumbnailUrl: 'https://www.lerobert.com/sites/default/files/scald_image/le-robert-parler-comme-jamais-laelia-veron.jpg',
+      thumbnailAlt: 'Vignette de la chronique Le Robert dédiée au français médiéval'
+    }
   },
   {
     id: 'etape-1539',
@@ -146,7 +218,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Article 111 (1539) & apports dialectaux du XVIe s.',
     highlightText:
       '« ...prononcez, enregistrez et delivrez aux parties en langage maternel françois et non autrement. » Au même siècle entrent abeille, hisser, avalanche et glacier.',
-    sourceNote: 'Akhvlediani, T. (2024) · Intamart, K. (2026)'
+    sourceNote: 'Akhvlediani, T. (2024) · Intamart, K. (2026)',
+    news: {
+      headline: 'Ouverture de la Cité internationale de la langue française au château de Villers-Cotterêts',
+      outlet: 'France Télévisions',
+      date: '29 octobre 2023',
+      summary:
+        'Dans le château même où François Ier signa l’édit de 1539, un grand pôle culturel raconte désormais l’aventure du français.',
+      url: 'https://www.francetelevisions.fr/et-vous/notre-tele/partenariats/ouverture-de-la-cite-internationale-de-la-langue-francaise-au-chateau-de-villers-20706',
+      thumbnailUrl: 'https://static.francetelevisions.fr/styles/scale_520/public/2023-10/visuel_cite_languefrancaiseok485.jpg?itok=EgsdoUJw',
+      thumbnailAlt: 'Photographie du château de Villers-Cotterêts publiée par France Télévisions'
+    }
   },
   {
     id: 'etape-17e',
@@ -164,7 +246,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Codification savante (XVIIe–XVIIIe s.)',
     highlightText:
       'Malherbe, Vaugelas, la Grammaire de Port-Royal (Arnauld & Lancelot) et le Dictionnaire de l’Académie consacrent l’opposition entre « bon usage » et « mauvais usage ».',
-    sourceNote: 'Akhvlediani, T. (2024), Chronological variability of the French language'
+    sourceNote: 'Akhvlediani, T. (2024), Chronological variability of the French language',
+    news: {
+      headline: 'La 9e édition du Dictionnaire de l’Académie française achève un chantier de trente ans',
+      outlet: 'Académie française',
+      date: 'Dossier institutionnel',
+      summary:
+        "Avec 53 000 entrées consultables gratuitement en ligne, la 9e édition prolonge le travail de codification amorcé au XVIIe siècle.",
+      url: 'https://www.academie-francaise.fr/le-dictionnaire/la-9e-edition',
+      thumbnailUrl: 'https://www.academie-francaise.fr/sites/academie-francaise.fr/files/styles/af_banner/public/dictionnaire_hd.jpg?itok=t_YMKtfN',
+      thumbnailAlt: 'Ouvrage du Dictionnaire de l’Académie française photographié pour son dossier officiel'
+    }
   },
   {
     id: 'lang-breton',
@@ -183,7 +275,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightText:
       'Mutations initiales (« tad » père → « e dad ») et numération vigésimale : « dek ha tri-ugent » (70 = 10 + 3×20) et « pevar-ugent » (80 = 4×20), parallèle à « soixante-dix » et « quatre-vingts ».',
     sourceNote: 'Le Dû, J., The Celtic Element in Gallo-Romance Dialect Areas (ALF / NALBB)',
-    mapNumber: 1
+    mapNumber: 1,
+    news: {
+      headline: 'Fañch à Lorient : la Cour d’appel de Rennes confirme la légitimité du tilde breton',
+      outlet: 'Agence Bretagne Presse (ABP)',
+      date: '4 novembre 2025',
+      summary:
+        "La justice valide l'inscription du « ñ » à l'état civil, marquant un nouveau jalon symbolique pour l'orthographe et la reconnaissance du breton.",
+      url: 'https://abp.bzh/fanch-a-lorient-la-cour-dappel-de-rennes-confirme-le-tilde-72739',
+      thumbnailUrl: 'https://abp.bzh/photos/72/72739_1.png',
+      thumbnailAlt: 'Photographie illustrant l’article d’Agence Bretagne Presse sur le tilde breton'
+    }
   },
   {
     id: 'lang-flamand',
@@ -202,7 +304,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightText:
       '« Dunkerque » signifie « l’église des dunes » (Duinkerke) et « Hazebrouck » évoque « le marais aux lièvres » (Hazebroek).',
     sourceNote: 'Viaut, A. (2020), Glottopol 34 · Intamart, K. (2026)',
-    mapNumber: 2
+    mapNumber: 2,
+    news: {
+      headline: 'Le west-flamand est désormais reconnu comme langue régionale enseignable en France',
+      outlet: 'Les Plats Pays',
+      date: '19 janvier 2022',
+      summary:
+        "Une circulaire de l'Éducation nationale entérine la place du flamand occidental dans les écoles de Flandre française.",
+      url: 'https://www.les-plats-pays.com/article/le-west-flamand-est-desormais-une-langue-regionale-en-france/',
+      thumbnailUrl: 'https://www.les-plats-pays.com/wp-content/uploads/2024/08/Carte_Flamand_occidental.png',
+      thumbnailAlt: 'Carte linguistique du flamand occidental publiée par la revue Les Plats Pays'
+    }
   },
   {
     id: 'lang-alsacien',
@@ -221,7 +333,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightText:
       'Des chaînes vidéo culinaires et humoristiques en alsacien rajeunissent l’usage du dialecte, au-delà des générations aînées.',
     sourceNote: 'Intamart, K. (2026) · Viaut, A. (2020)',
-    mapNumber: 3
+    mapNumber: 3,
+    news: {
+      headline: '2025, Année du bilinguisme : la Collectivité européenne d’Alsace en première ligne',
+      outlet: 'Made in Alsace',
+      date: '21 février 2025',
+      summary:
+        "Initiatives scolaires, culturelles et politiques publiques déployées en Alsace pour promouvoir l'alsacien et le bilinguisme dès l'enfance.",
+      url: 'https://www.madeinalsace.com/2025-annee-du-bilinguisme-la-collectivite-europeenne-dalsace-en-premiere-ligne/',
+      thumbnailUrl: 'https://www.madeinalsace.com/wp-content/uploads/2025/02/2005-annee-bilinguisme-alsace.png',
+      thumbnailAlt: 'Visuel de l’article Made in Alsace consacré à l’Année du bilinguisme en Alsace'
+    }
   },
   {
     id: 'lang-occitan',
@@ -240,7 +362,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightText:
       '« Bonjorn, cossí anatz ? » — à Toulouse et dans tout le Midi, panneaux bilingues, Calandretas et streamers Twitch réinscrivent l’occitan dans la ville moderne.',
     sourceNote: 'Le Dû, J. · Intamart, K. (2026), Journal of Language and Culture, 45(1)',
-    mapNumber: 4
+    mapNumber: 4,
+    news: {
+      headline: 'Comprendre la nouvelle circulaire sur les langues régionales en 6 points',
+      outlet: 'Ofici public de la lenga occitana',
+      date: '31 janvier 2022',
+      summary:
+        "Décryptage en pays occitan de la circulaire d'application faisant suite à la loi Molac sur l'enseignement bilingue et immersif.",
+      url: 'https://www.ofici-occitan.eu/fr/comprendre-la-nouvelle-circulaire-sur-les-langues-regionales-en-6-points/',
+      thumbnailUrl: 'https://www.ofici-occitan.eu/wp-content/uploads/2022/01/Occitan-circulaire-2021-OPLO-1-1024x576.png',
+      thumbnailAlt: 'Vignette de l’article de l’Office public de la langue occitane sur la circulaire langues régionales'
+    }
   },
   {
     id: 'lang-basque',
@@ -258,7 +390,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Un vocabulaire sans cousin latin',
     highlightText:
       'Egun on (bonjour), eskerrik asko (merci beaucoup), etxe (maison), ur (eau), mendi (montagne) : des mots millénaires totalement distincts du latin.',
-    mapNumber: 5
+    mapNumber: 5,
+    news: {
+      headline: 'Seaska : cinquante ans d’engagement pour l’enseignement immersif en langue basque',
+      outlet: 'FranceTvPro · France 3',
+      date: 'Dossier documentaire',
+      summary:
+        "Retour sur l'essor des ikastolas au Pays basque nord, de quelques pionniers en 1969 à un réseau scolaire structurant.",
+      url: 'https://www.francetvpro.fr/contenu-de-presse/313699',
+      thumbnailUrl: 'https://www.francetvpro.fr/sites/default/files/styles/crop_format_linkedin/public/images/2019/12/11/SEASKA_50_ANS_0.jpg.webp?itok=C0NospLM',
+      thumbnailAlt: 'Image de l’article FranceTvPro sur les cinquante ans des ikastolas Seaska'
+    }
   },
   {
     id: 'lang-corse',
@@ -277,7 +419,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightText:
       '« A lingua hè l’anima d’un populu » (« La langue est l’âme d’un peuple ») — portée par les groupes polyphoniques comme A Filetta.',
     sourceNote: 'Intamart, K. (2026), One and indivisible?, Journal of Language and Culture, 45(1)',
-    mapNumber: 6
+    mapNumber: 6,
+    news: {
+      headline: 'Accord inédit entre l’État et la collectivité de Corse pour l’enseignement bilingue',
+      outlet: 'Banque des Territoires',
+      date: '7 octobre 2025',
+      summary:
+        "La feuille de route prévoit de généraliser l'apprentissage du corse de la maternelle au lycée et de renforcer la formation des maîtres.",
+      url: 'https://www.banquedesterritoires.fr/accord-inedit-entre-letat-et-la-collectivite-de-corse-en-faveur-de-lenseignement-bilingue',
+      thumbnailUrl: 'https://www.banquedesterritoires.fr/sites/default/files/2025-10/langue%20corse%20REA243587.jpg',
+      thumbnailAlt: 'Photographie de l’article Banque des Territoires sur l’enseignement bilingue en Corse'
+    }
   },
   {
     id: 'etat-1539',
@@ -295,7 +447,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Impact à long terme',
     highlightText:
       "Ce qui visait d'abord à écarter le latin devint progressivement le socle de l'exclusivité du français dans les institutions publiques.",
-    sourceNote: 'Intamart, K. (2026) · Akhvlediani, T. (2024)'
+    sourceNote: 'Intamart, K. (2026) · Akhvlediani, T. (2024)',
+    news: {
+      headline: 'Ainsi naquit la francophonie : au château de Villers-Cotterêts dès 1539',
+      outlet: 'Conseil départemental de l’Aisne',
+      date: '20 décembre 2019',
+      summary:
+        "Histoire de l'ordonnance signée par François Ier à Villers-Cotterêts qui imposa le français dans tous les actes de justice et de l'État.",
+      url: 'https://www.aisne.com/territoire/terre-lettres/ainsi-naquit-francophonie',
+      thumbnailUrl: 'https://www.aisne.com/sites/default/files/2022-11/Avant-apres-facade-1252_0.jpg',
+      thumbnailAlt: 'Façade restaurée du château de Villers-Cotterêts publiée par le département de l’Aisne'
+    }
   },
   {
     id: 'etat-1794',
@@ -313,7 +475,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Barère & Grégoire (1794)',
     highlightText:
       'À la différence des linguistes qui parlent de « dialectes », la rhétorique jacobine impose le terme dévalorisant de « patois » pour justifier l’uniformisation républicaine.',
-    sourceNote: 'Intamart, K. (2026), One and indivisible?, Journal of Language and Culture, 45(1)'
+    sourceNote: 'Intamart, K. (2026), One and indivisible?, Journal of Language and Culture, 45(1)',
+    news: {
+      headline: 'La Révolution française et la langue : l’enquête de l’abbé Grégoire en 1794',
+      outlet: 'Chroniques Grevisse',
+      date: '28 septembre 2018',
+      summary:
+        "Comment la Convention nationale a fait de l'éradication des « patois » un projet politique d'unification civique.",
+      url: 'https://www.grevisse.fr/le-blog-chroniques-grevisse/histoire-litteraire/la-revolution-francaise-et-la-langue',
+      thumbnailUrl: 'https://www.grevisse.fr/sites/default/files/field/image/42592228_469762030201025_5529185706817093632_n.png',
+      thumbnailAlt: 'Illustration de l’article Chroniques Grevisse sur la Révolution française et la langue'
+    }
   },
   {
     id: 'etat-1880s',
@@ -331,7 +503,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Du « symbole » à la rupture familiale',
     highlightText:
       'Héran, Filhon et Deprez (2002) ont montré comment des générations de parents ont cessé de transmettre leur langue maternelle par crainte d’handicaper leurs enfants à l’école.',
-    sourceNote: 'Intamart, K. (2026), One and indivisible? (citant Héran et al., 2002 & Blanchet, 2016)'
+    sourceNote: 'Intamart, K. (2026), One and indivisible? (citant Héran et al., 2002 & Blanchet, 2016)',
+    news: {
+      headline: '« La vache à l’école » : comment la punition du symbole écarta les langues régionales',
+      outlet: 'Une page d’histoire',
+      date: '3 janvier 2022',
+      summary:
+        "Récit de ces objets punitifs remis aux écoliers surpris à parler breton ou occitan sous la IIIe République.",
+      url: 'https://unepdhistoire.wordpress.com/2022/01/03/la-vache-a-lecole-la-minute-histoire-1/',
+      thumbnailUrl: 'https://i0.wp.com/unepdhistoire.wordpress.com/wp-content/uploads/2022/01/mh-1-banniere.png?fit=1200%2C675&ssl=1',
+      thumbnailAlt: 'Bannière de l’article Une page d’histoire sur la punition du symbole à l’école'
+    }
   },
   {
     id: 'etat-1992-2008',
@@ -349,7 +531,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Patrimoine sans droit garanti (Lagarde, 2020)',
     highlightText:
       'Article 2 (1992) vs Article 75-1 (2008) : protéger les langues comme « patrimoine » les place symboliquement au musée sans accorder de droits linguistiques individuels opposables.',
-    sourceNote: 'Viaut, A. (2020), Glottopol 34 · Intamart, K. (2026)'
+    sourceNote: 'Viaut, A. (2020), Glottopol 34 · Intamart, K. (2026)',
+    news: {
+      headline: 'Langues régionales : une révision de la Constitution pourrait-elle changer leur place ?',
+      outlet: 'Parlons Politique',
+      date: '7 octobre 2026',
+      summary:
+        "Éclairage sur les débats constitutionnels opposant l'article 2 et l'article 75-1 quant à l'enseignement et la reconnaissance des langues régionales.",
+      url: 'https://www.parlons-politique.fr/actualite-nationale/langues-regionales-une-revision-de-la-constitution-pourrait-elle-changer-leur-place-a-lecole-et-dans-les-communes_28854/',
+      thumbnailUrl: 'https://www.parlons-politique.fr/wp-content/uploads/2026/10/classe-langue-regionale.webp',
+      thumbnailAlt: 'Photographie de classe en langue régionale illustrant l’article de Parlons Politique'
+    }
   },
   {
     id: 'etat-1999-2021',
@@ -367,7 +559,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Décision 99-412 DC & affaire du « ñ » breton',
     highlightText:
       'À la différence de l’Espagne (Constitution de 1978) ou du Royaume-Uni (Welsh Language Act de 1993), la jurisprudence française refuse toute co-officialité territoriale.',
-    sourceNote: 'Viaut, A. (2020), Glottopol 34 · Intamart, K. (2026)'
+    sourceNote: 'Viaut, A. (2020), Glottopol 34 · Intamart, K. (2026)',
+    news: {
+      headline: 'Langues régionales : le Conseil constitutionnel censure partiellement la loi Molac',
+      outlet: 'LCP · Assemblée nationale',
+      date: '21 mai 2021',
+      summary:
+        "Retour sur les articles retoqués par les Sages concernant l'enseignement immersif public et les signes diacritiques à l'état civil.",
+      url: 'https://lcp.fr/actualites/langues-regionales-le-conseil-constitutionnel-censure-partiellement-la-proposition-de',
+      thumbnailUrl: 'https://lcp.fr/sites/lcp.fr/files/styles/max_650x650/public/2021-05/080_HL_VBELLEVILLE_737817.jpg?itok=7BErDC3v',
+      thumbnailAlt: 'Photographie de l’article LCP consacré à la décision du Conseil constitutionnel sur la loi Molac'
+    }
   },
   {
     id: 'revivre-ecoles',
@@ -385,7 +587,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Immersion & paysage linguistique',
     highlightText:
       '« Diwan » (le germe) et « Calandreta » (la petite alouette) symbolisent cette réappropriation scolaire, prolongée jusque sur les panneaux routiers.',
-    sourceNote: 'Intamart, K. (2026) · Viaut, A. (2020)'
+    sourceNote: 'Intamart, K. (2026) · Viaut, A. (2020)',
+    news: {
+      headline: 'Langues régionales : vers un nouveau statut pour l’enseignement immersif',
+      outlet: 'Agence Bretagne Presse (ABP)',
+      date: '25 mai 2026',
+      summary:
+        "Bilan des travaux et attentes des réseaux associatifs immersifs comme Diwan, Calandreta, Seaska ou La Bressola pour sécuriser leur statut.",
+      url: 'https://abp.bzh/langues-regionales-vers-un-nouveau-statut-pour-lenseignement-i-75654',
+      thumbnailUrl: 'https://abp.bzh/photos/75/75654_1.png',
+      thumbnailAlt: 'Photographie illustrant l’article d’Agence Bretagne Presse sur l’enseignement immersif'
+    }
   },
   {
     id: 'revivre-festnoz',
@@ -403,7 +615,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Du kan ha diskan au reggae occitan',
     highlightText:
       'Du Fest-Noz breton à A Filetta en Corse et à Massilia Sound System à Marseille, la musique brise l’image purement rurale des langues régionales.',
-    sourceNote: 'Intamart, K. (2026), One and indivisible?, Journal of Language and Culture, 45(1)'
+    sourceNote: 'Intamart, K. (2026), One and indivisible?, Journal of Language and Culture, 45(1)',
+    news: {
+      headline: 'Patrimoine culturel immatériel en Bretagne : le Fest-Noz mis à l’honneur',
+      outlet: 'Agence Bretagne Presse (ABP)',
+      date: '7 novembre 2016',
+      summary:
+        "Troisièmes Rencontres internationales consacrées aux pratiques vivantes bretonnes et au rayonnement du Fest-Noz inscrit à l'UNESCO.",
+      url: 'https://abp.bzh/3e-rencontres-internationales-du-patrimoine-culturel-immateriel-en-bretagne-41212',
+      thumbnailUrl: 'https://abp.bzh/photos/41/41212_1.jpg',
+      thumbnailAlt: 'Photographie publiée par Agence Bretagne Presse sur le patrimoine culturel immatériel en Bretagne'
+    }
   },
   {
     id: 'revivre-nouveaux',
@@ -421,7 +643,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Entre norme scolaire et parler vernaculaire',
     highlightText:
       'Le passage d’une langue subie ou héritée à une langue choisie transforme la sociologie des locuteurs, tout en posant la question de l’authenticité linguistique.',
-    sourceNote: 'Intamart, K. (2026) (citant Vassberg, 1993 ; Costa, 2015 ; Sauvage, 2020)'
+    sourceNote: 'Intamart, K. (2026) (citant Vassberg, 1993 ; Costa, 2015 ; Sauvage, 2020)',
+    news: {
+      headline: 'À Rennes, le breton attire de nouveaux apprenants',
+      outlet: 'Buzzles',
+      date: '3 mai 2026',
+      summary:
+        "Reportage auprès des jeunes adultes et étudiants urbains qui choisissent d'apprendre le breton et font vivre la langue en ville.",
+      url: 'https://buzzles.fr/2026/05/03/a-rennes-le-breton-attire-de-nouveaux-apprenants/',
+      thumbnailUrl: 'https://i0.wp.com/buzzles.fr/wp-content/uploads/2026/04/img_0592-3.jpeg?fit=1200%2C661&ssl=1',
+      thumbnailAlt: 'Photographie du reportage Buzzles consacré aux nouveaux apprenants du breton à Rennes'
+    }
   },
   {
     id: 'revivre-internet',
@@ -439,7 +671,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Vitalité numérique au XXIe siècle',
     highlightText:
       'Breton M(A)L, cuisine alsacienne sur YouTube, TikTok en basque et gaming sur Twitch en occitan : les réseaux sociaux recréent un bain linguistique actif.',
-    sourceNote: 'Intamart, K. (2026), One and indivisible?, Journal of Language and Culture, 45(1)'
+    sourceNote: 'Intamart, K. (2026), One and indivisible?, Journal of Language and Culture, 45(1)',
+    news: {
+      headline: 'L’occitan débarque sur Twitch !',
+      outlet: 'Ofici public de la lenga occitana',
+      date: '3 octobre 2022',
+      summary:
+        "Lancement de diffusions en direct en occitan sur Twitch afin d'investir les plateformes de streaming et de toucher les jeunes générations.",
+      url: 'https://www.ofici-occitan.eu/fr/loccitan-debarque-sur-twitch/',
+      thumbnailUrl: 'https://www.ofici-occitan.eu/wp-content/uploads/2022/10/OPLO-TWICH.jpg',
+      thumbnailAlt: 'Visuel de lancement de la chaîne Twitch en langue occitane par l’OPLO'
+    }
   },
   {
     id: 'bilan-avantages',
@@ -457,7 +699,17 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'Une et plurielle à la fois',
     highlightText:
       'Parler le français et une langue régionale, c’est relier la citoyenneté commune à l’épaisseur historique et culturelle des territoires.',
-    sourceNote: 'Intamart, K. (2026) · Viaut, A. (2020) · Le Dû, J.'
+    sourceNote: 'Intamart, K. (2026) · Viaut, A. (2020) · Le Dû, J.',
+    news: {
+      headline: 'Le corse, le basque et le breton : comment ces langues s’intègrent dans la société actuelle ?',
+      outlet: 'Stampa Paese',
+      date: '15 avril 2025',
+      summary:
+        "Panorama des initiatives culturelles et citoyennes qui font du bilinguisme régional un atout de cohésion et de créativité.",
+      url: 'https://stampa-paese.com/actus-culture-informations-locales-societe/article/le-corse-le-basque-et-le-breton-comment-ces',
+      thumbnailUrl: 'https://stampa-paese.com/sites/default/files/styles/og_image/public/2025-04/Capture%20d%E2%80%99%C3%A9cran%202025-04-15%20%C3%A0%2011.26.27.png?itok=cNAi_M_S',
+      thumbnailAlt: 'Vignette de l’article Stampa Paese sur l’intégration du corse, du basque et du breton'
+    }
   },
   {
     id: 'bilan-defis',
@@ -475,6 +727,16 @@ export const POSTER_BUBBLES: PosterBubble[] = [
     highlightLabel: 'De « patrimoine » à « droit vivant »',
     highlightText:
       'L’enjeu central reste de passer d’une protection muséale à des moyens stables de scolarisation, de formation d’enseignants et de visibilité publique.',
-    sourceNote: 'Intamart, K. (2026) · Viaut, A. (2020)'
+    sourceNote: 'Intamart, K. (2026) · Viaut, A. (2020)',
+    news: {
+      headline: 'Un rapport souligne les fragilités juridiques et financières de l’enseignement immersif',
+      outlet: 'Banque des Territoires',
+      date: '4 mars 2024',
+      summary:
+        "Financements précaires, manque de postes et contraintes constitutionnelles pèsent sur les réseaux associatifs comme Diwan, Seaska ou Calandreta.",
+      url: 'https://www.banquedesterritoires.fr/un-rapport-souligne-les-fragilites-juridiques-de-lenseignement-immersif-des-langues-regionales',
+      thumbnailUrl: 'https://www.banquedesterritoires.fr/sites/default/files/2024-03/Sansjkhgjkhjkghjkhjkhjkhj%20titre-1.jpg',
+      thumbnailAlt: 'Photographie de l’article Banque des Territoires sur l’enseignement immersif des langues régionales'
+    }
   }
 ];
