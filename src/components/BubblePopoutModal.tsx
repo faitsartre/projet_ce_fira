@@ -143,9 +143,9 @@ export const BubblePopoutModal: React.FC<BubblePopoutModalProps> = ({
             aria-labelledby="popout-news-heading"
             className="pt-1 space-y-2.5"
           >
-            <div className="flex items-center gap-2 text-[14px] uppercase tracking-[0.09em] font-semibold text-[#E7C26A]">
-              <Newspaper className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span id="popout-news-heading">À la une · Presse francophone</span>
+            <div className="flex items-start gap-2 text-[14px] leading-[1.35] uppercase tracking-[0.08em] font-semibold text-[#E7C26A]">
+              <Newspaper className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+              <span id="popout-news-heading">En savoir plus si cela vous intéresse</span>
             </div>
 
             <article
